@@ -1,245 +1,518 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="th">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Ratchanon Phuetthichot</title>
-    <link rel="icon" href="media/icons/icon-resume.svg" />
-    <link href="css/bootstrap.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <title>Ratchanon Phuetthichot | Resume & Portfolio</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
+
+    <style>
+      :root {
+        --primary-color: #0d9488;
+        --primary-dark: #0f766e;
+        --bg-soft: #f8fafc;
+        --text-main: #0f172a;
+        --text-muted: #475569;
+        --border-soft: #e2e8f0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Noto Sans Thai",
+          sans-serif;
+        color: var(--text-main);
+        background-color: #ffffff;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      section[id],
+      header[id] {
+        scroll-margin-top: 72px;
+      }
+
+      .section-padding {
+        padding: 64px 0;
+      }
+
+      .section-alt {
+        background-color: var(--bg-soft);
+      }
+
+      .section-title {
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .title-bar {
+        width: 56px;
+        height: 4px;
+        background-color: var(--primary-color);
+        border-radius: 999px;
+        margin-bottom: 2rem;
+      }
+
+      /* สัดส่วนรูปภาพนิ่ง ทั้งมือถือและ PC */
+      .avatar-box {
+        width: 156px;
+        height: 156px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #ffffff;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+      }
+
+      .avatar-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 85%;
+        transform: scale(1.16);
+        display: block;
+      }
+
+      .media-box {
+        aspect-ratio: 16 / 10;
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #e2e8f0;
+      }
+
+      .media-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .resume-card {
+        background: #ffffff;
+        border: 1px solid var(--border-soft);
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      }
+
+      .btn-accent {
+        background-color: var(--primary-color);
+        border-color: var(--primary-color);
+        color: #ffffff;
+      }
+
+      .btn-accent:hover {
+        background-color: var(--primary-dark);
+        border-color: var(--primary-dark);
+        color: #ffffff;
+      }
+
+      .skill-badge {
+        background-color: #f1f5f9;
+        color: var(--text-main);
+        border: 1px solid var(--border-soft);
+        padding: 0.45rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+
+      .image-profile {
+        max-width: 240px;
+        width: 100%;
+        height: auto;
+        display: inline-block;
+      }
+    </style>
   </head>
-
   <body>
-    <!-- Navbar -->
-    <div class="container-fluid">
-      <div class="fixed-top">
-        <nav class="row navbar navbar-dark bg-info">
-          <div class="col d-flex align-items-center mx-2 navbar-brand">
-            <img
-              class="pointer"
-              src="media/icons/menu-hamburger.png"
-              width="26"
-              height="26"
-              alt="menu hamburger"
-            />
-            <span class="px-2 fs-2">RATCHANON PHUETTHICHOT</span>
+    <!-- 1. NAVBAR -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm"
+      style="background-color: var(--primary-dark)"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold text-truncate" href="#home">
+          RATCHANON PHUETTHICHOT
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul
+            class="navbar-nav ms-auto align-items-lg-center gap-lg-1 pt-2 pt-lg-0"
+          >
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#profile">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education">Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#activities">Activities</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 2. HERO / HOME -->
+    <header id="home" class="section-padding section-alt border-bottom">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div
+            class="col-12 col-md-10 col-lg-8 d-flex flex-column align-items-center"
+          >
+            <div class="avatar-box mb-4">
+              <img
+                class="image-profile"
+                src="media/images/profile.png"
+                alt="Profile Image"
+              />
+            </div>
+            <h1
+              class="fw-bold mb-2"
+              style="font-size: clamp(1.85rem, 4vw, 2.75rem)"
+            >
+              Ratchanon Phuetthichot
+            </h1>
+            <p class="fs-5 mb-4" style="color: var(--text-muted)">
+              Computer Science Graduate • Web &amp; System Builder
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <a href="#contact" class="btn btn-accent px-4 py-2">Contact Me</a>
+              <a href="#projects" class="btn btn-outline-secondary px-4 py-2"
+                >Projects</a
+              >
+            </div>
           </div>
-          <div class="col d-flex nav-tab">
-            <a class="nav-link text-white active" href="#home">Home</a>
-            <a class="nav-link text-white" href="#profile">Profile</a>
-            <a class="nav-link text-white" href="#education">Education</a>
-            <a class="nav-link text-white" href="#activities">Activities</a>
-            <a class="nav-link text-white" href="#skills">Skills</a>
-            <a class="nav-link text-white" href="#contacts">Contacts</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. PROFILE -->
+    <section id="profile" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Profile</h2>
+        <div class="title-bar"></div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-6">
+            <div
+              class="resume-card p-4 h-100 d-flex flex-column justify-content-center"
+            >
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <div class="small text-muted">Full Name</div>
+                  <div class="fw-semibold">Ratchanon Phuetthichot</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="small text-muted">Gender</div>
+                  <div class="fw-semibold">Male</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="small text-muted">Date of Birth</div>
+                  <div class="fw-semibold">29 January 2001</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="small text-muted">Location</div>
+                  <div class="fw-semibold">Kamphaeng Phet, Thailand</div>
+                </div>
+                <div class="col-12">
+                  <div class="small text-muted">Summary</div>
+                  <div class="text-secondary">
+                    <!-- แก้ข้อความแนะนำตัวสั้น ๆ ที่นี่ -->
+                    ใส่คำแนะนำตัวสั้น ๆ 2-3 บรรทัด
+                    ว่าถนัดงานด้านไหนและกำลังมองหาตำแหน่งอะไร
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </nav>
-      </div>
-    </div>
 
-    <!-- Home Section -->
-    <div id="home" class="container-fluid bg-home text-center">
-      <div class="col-12">
-        <img
-          class="image-profile mt-5"
-          src="media/images/profile.png"
-          alt="Profile Image"
-        />
-        <p class="mt-3 fs-1 text-color-default">Ratchanon Phuetthichot</p>
-        <img
-          class="hr-line mt-2"
-          src="media/images/hr-line.png"
-          alt="HR Line"
-        />
-        <p class="mt-3 fs-3 text-color-default">
-          Computer Science Student @ KPRU
-        </p>
-      </div>
-    </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="media-box h-100">
+              <img
+                src="https://placehold.co/600x400/e2e8f0/334155?text=Photo+1"
+                alt="Profile Photo 1"
+              />
+            </div>
+          </div>
 
-    <!-- Profile Section -->
-    <div id="profile" class="container-fluid bg-profile">
-      <div class="row px-3">
-        <div class="col px-4">
-          <p class="fs-1 px-3 text-color-default">PROFILES</p>
-          <img
-            class="hr-line mr-3"
-            src="media/images/hr-line.png"
-            alt="HR Line"
-          />
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="media-box h-100">
+              <img
+                src="https://placehold.co/600x400/e2e8f0/334155?text=Photo+2"
+                alt="Profile Photo 2"
+              />
+            </div>
+          </div>
         </div>
       </div>
-      <div class="row px-4">
-        <div class="col mt-3 px-4">
-          <p class="fs-3 text-color-default">
-            Name: Ratchanon<br />
-            Lastname: Phuetthichot<br />
-            Birthday: 29 January 2001<br />
-            Gender: Male<br />
-            Age: 21 Years
-          </p>
-        </div>
-        <div class="col mt-3 px-4">
-          <img
-            src="media/images/profile-01.jpg"
-            width="250"
-            alt="Profile Image 1"
-          />
-        </div>
-        <div class="col mt-3 px-4">
-          <img
-            src="media/images/profile-02.jpg"
-            width="250"
-            alt="Profile Image 2"
-          />
-        </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Education Section -->
-    <div id="education" class="container-fluid bg-education">
-      <div class="row px-3">
-        <div class="col px-4">
-          <p class="fs-1 px-3 text-color-default">EDUCATION</p>
-          <img
-            class="hr-line mr-3"
-            src="media/images/hr-line.png"
-            alt="HR Line"
-          />
-        </div>
-      </div>
-      <div class="row">
-        <div class="col mt-3 px-4">
-          <img
-            class="img-fluid"
-            src="media/images/kpru-view.png"
-            width="600"
-            alt="University Image"
-          />
-        </div>
-        <div class="col mt-3 px-4">
-          <p class="fs-4 text-color-default">
-            Year: 2019 - Now (Senior)<br />
-            Kamphaeng Phet Rajabhat University,<br />
-            Kamphaeng Phet, Thailand<br />
-            Bachelor's degree in Science<br />
-            Major: Computer Science, GPA: 2.56
-          </p>
-        </div>
-      </div>
-    </div>
+    <!-- 4. EDUCATION -->
+    <section id="education" class="section-padding section-alt">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="title-bar"></div>
 
-    <!-- Activities Section -->
-    <div id="activities" class="container-fluid bg-activities">
-      <div class="row px-3">
-        <div class="col px-4">
-          <p class="fs-1 px-3 text-color-default">ACTIVITIES</p>
-          <img
-            class="hr-line mr-3"
-            src="media/images/hr-line.png"
-            alt="HR Line"
-          />
-        </div>
-      </div>
-      <div class="row px-4">
-        <div class="col mt-3 px-4">
-          <p class="fs-4 text-color-default">Assistant Lecturer Thunkabl</p>
-        </div>
-      </div>
-      <div class="row px-4">
-        <div class="col mt-3 px-4">
-          <img
-            src="media/images/activity-01.jpg"
-            width="330"
-            alt="Activity Image 1"
-          />
-        </div>
-      </div>
-      <div class="row px-4 mt-5">
-        <div class="col mt-3 px-4">
-          <p class="fs-4 text-color-default">Assistant Lecturer Python</p>
-        </div>
-      </div>
-      <div class="row px-4">
-        <div class="col mt-3 px-4">
-          <img
-            src="media/images/activity-02.jpg"
-            width="320"
-            alt="Activity Image 2"
-          />
-        </div>
-        <div class="col mt-3">
-          <img
-            src="media/images/activity-03.jpg"
-            width="320"
-            alt="Activity Image 3"
-          />
-        </div>
-      </div>
-      <div class="row px-4 mt-5">
-        <div class="col mt-1 px-4">
-          <p class="fs-4 text-color-default">Cheerleading Club Students</p>
-        </div>
-      </div>
-      <div class="row px-4">
-        <div class="col mt-3 px-4">
-          <img
-            src="media/images/activity-04.jpeg"
-            width="300"
-            alt="Activity Image 4"
-          />
-        </div>
-        <div class="col mt-3">
-          <img
-            src="media/images/activity-04.jpeg"
-            width="300"
-            alt="Activity Image 5"
-          />
-        </div>
-      </div>
-    </div>
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-6">
+            <div class="media-box">
+              <img
+                class="image-kpru"
+                src="media/images/kpru.jpg"
+                alt="kpru Image"
+              />
+            </div>
+          </div>
 
-    <!-- Skills Section -->
-    <div id="skills" class="container-fluid bg-skills">
-      <div class="row px-3">
-        <div class="col px-4">
-          <p class="fs-1 px-3 text-color-default">SKILLS</p>
-          <img
-            class="hr-line mr-3"
-            src="media/images/hr-line.png"
-            alt="HR Line"
-          />
+          <div class="col-12 col-lg-6">
+            <div class="resume-card p-4">
+              <h3 class="h5 fw-bold mb-1">
+                Kamphaeng Phet Rajabhat University
+              </h3>
+              <p class="text-muted small mb-3">
+                Kamphaeng Phet, Thailand • 2019 – Graduated
+              </p>
+              <ul class="list-unstyled mb-0 vstack gap-2">
+                <li><strong>Degree:</strong> Bachelor of Science (B.Sc.)</li>
+                <li><strong>Major:</strong> Computer Science</li>
+                <li><strong>GPA:</strong> 2.56</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="row px-4 text-color-default">
-        <div class="col px-4 mt-5">
-          <h6 class="fs-3">Languages</h6>
-          <p class="fs-4">JavaScript, PHP, HTML, CSS, MySQL</p>
-        </div>
-        <div class="col mt-5">
-          <h6 class="fs-3">Programs</h6>
-          <p class="fs-4">
-            Visual Studio Code, Adobe Photoshop, Microsoft Word, PowerPoint,
-            Excel
-          </p>
+    </section>
+
+    <!-- 5. ACTIVITIES -->
+    <section id="activities" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Activities &amp; Experience</h2>
+        <div class="title-bar"></div>
+
+        <div class="row g-4">
+          <!-- Activity 1 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="resume-card h-100 overflow-hidden d-flex flex-column">
+              <div class="media-box rounded-0">
+                <img
+                  src="https://placehold.co/600x375/e2e8f0/334155?text=Thunkable"
+                  alt="Assistant Lecturer Thunkable"
+                />
+              </div>
+              <div class="p-4 flex-grow-1">
+                <h3 class="h6 fw-bold mb-2">Assistant Lecturer — Thunkable</h3>
+                <p class="small text-secondary mb-0">
+                  ช่วยดูแลและให้คำปรึกษาการสร้างแอปพลิเคชันเบื้องต้นแก่นักศึกษา
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity 2 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="resume-card h-100 overflow-hidden d-flex flex-column">
+              <div class="media-box rounded-0">
+                <img
+                  src="https://placehold.co/600x375/e2e8f0/334155?text=Python"
+                  alt="Assistant Lecturer Python"
+                />
+              </div>
+              <div class="p-4 flex-grow-1">
+                <h3 class="h6 fw-bold mb-2">Assistant Lecturer — Python</h3>
+                <p class="small text-secondary mb-0">
+                  ช่วยสอนพื้นฐานการเขียนโปรแกรม ตรรกะ
+                  และช่วยแก้บั๊กโค้ดในห้องปฏิบัติการ
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity 3 -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="resume-card h-100 overflow-hidden d-flex flex-column">
+              <div class="media-box rounded-0">
+                <img
+                  src="https://placehold.co/600x375/e2e8f0/334155?text=Club"
+                  alt="Cheerleading Club"
+                />
+              </div>
+              <div class="p-4 flex-grow-1">
+                <h3 class="h6 fw-bold mb-2">Cheerleading Club</h3>
+                <p class="small text-secondary mb-0">
+                  ร่วมกิจกรรมชมรม ฝึกซ้อมทีม และประสานงานในกิจกรรมของมหาวิทยาลัย
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Contacts Section -->
-    <div id="include-contacts"></div>
+    <!-- 6. PROJECTS (เพิ่มให้พร้อมใส่ผลงานจริง) -->
+    <section id="projects" class="section-padding section-alt">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="title-bar"></div>
 
-    <!-- Footer -->
-    <div class="footer fixed-bottom bg-info text-center py-1">
-      <span class="text-white">Resume | Ratchanon Phuetthichot</span>
-    </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <div class="resume-card p-4 h-100">
+              <h3 class="h6 fw-bold mb-1">ชื่อโปรเจกต์ที่ 1</h3>
+              <p class="small text-muted mb-2">
+                Tools: HTML, JavaScript, Google Apps Script
+              </p>
+              <p class="small text-secondary mb-0">
+                อธิบายสั้น ๆ ว่าทำระบบอะไร แก้ปัญหาอะไร และมีฟีเจอร์หลักอะไรบ้าง
+              </p>
+            </div>
+          </div>
 
-    <script src="navbar.js"></script>
-    <script src="include-html.js"></script>
-    <script src="js/bootstrap.min.js"></script>
+          <div class="col-12 col-md-6">
+            <div class="resume-card p-4 h-100">
+              <h3 class="h6 fw-bold mb-1">ชื่อโปรเจกต์ที่ 2</h3>
+              <p class="small text-muted mb-2">Tools: PHP, MySQL, Bootstrap</p>
+              <p class="small text-secondary mb-0">
+                อธิบายสั้น ๆ ว่าทำระบบอะไร แก้ปัญหาอะไร และมีฟีเจอร์หลักอะไรบ้าง
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SKILLS -->
+    <section id="skills" class="section-padding">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="title-bar"></div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6">
+            <div class="resume-card p-4 h-100">
+              <h3 class="h6 fw-bold mb-3">
+                <i
+                  class="fa-solid fa-code me-2"
+                  style="color: var(--primary-color)"
+                ></i>
+                Languages &amp; Web
+              </h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-badge">JavaScript</span>
+                <span class="skill-badge">HTML</span>
+                <span class="skill-badge">CSS</span>
+                <span class="skill-badge">PHP</span>
+                <span class="skill-badge">MySQL</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <div class="resume-card p-4 h-100">
+              <h3 class="h6 fw-bold mb-3">
+                <i
+                  class="fa-solid fa-wrench me-2"
+                  style="color: var(--primary-color)"
+                ></i>
+                Programs &amp; Tools
+              </h3>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="skill-badge">Visual Studio Code</span>
+                <span class="skill-badge">Adobe Photoshop</span>
+                <span class="skill-badge">Microsoft Word</span>
+                <span class="skill-badge">Excel</span>
+                <span class="skill-badge">PowerPoint</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section id="contact" class="section-padding section-alt">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="title-bar"></div>
+
+        <div class="row g-3">
+          <div class="col-12 col-md-4">
+            <div class="resume-card p-3 h-100">
+              <div class="small text-muted">Email</div>
+              <div class="fw-semibold">ratchanon162040@gmail.com.com</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="resume-card p-3 h-100">
+              <div class="small text-muted">โทรศัพท์</div>
+              <div class="fw-semibold">096-928-1510</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="resume-card p-3 h-100">
+              <div class="small text-muted">โซเชียล</div>
+              <span>
+                <i class="fab fa-facebook blue"></i>&nbsp;&nbsp;Ratchanon
+                Phuetthichot
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="py-3 text-center text-white"
+      style="background-color: var(--primary-dark)"
+    >
+      <div class="container small">Resume &copy; Ratchanon Phuetthichot</div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle CDN -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
   </body>
 </html>
